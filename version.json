@@ -1,9 +1,9 @@
 {
-  "version": "1.0.8",
+  "version": "1.0.9",
   "app": "zorsys-market",
   "channel": "stable",
-  "url": "https://github.com/siefyasser2000001-ui/kashier-market-releases/releases/download/v1.0.8/zorsys-market-app-1.0.8.zip",
-  "size": 1047728,
-  "sha256": "099dbcdc20ab6bba25a92b32e155376d8501eb9853eb9dbdcb39231d7886d169",
-  "released": "2026-12-28"
+  "url": "https://github.com/siefyasser2000001-ui/kashier-market-releases/releases/download/v1.0.9/zorsys-market-app-1.0.9.zip",
+  "size": 1047966,
+  "sha256": "6e5c920f3dcb13b4aa82b0c5444787a5d1de4f30cb559ab61fa84e7c90ad1c60",
+  "released": "2026-12-29"
 }
