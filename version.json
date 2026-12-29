@@ -1,15 +1,14 @@
 {
-  "version": "1.0.18",
+  "version": "1.0.19",
   "app": "zorsys-market",
   "channel": "stable",
-  "url": "https://github.com/siefyasser2000001-ui/kashier-market-releases/releases/download/v1.0.18/zorsys-market-app-1.0.18.zip",
-  "size": 1064670,
-  "sha256": "8733165b3ccffb93bff19b49db2fdd758155016098eccfa1d14d5c25d2324612",
+  "url": "https://github.com/siefyasser2000001-ui/kashier-market-releases/releases/download/v1.0.19/zorsys-market-app-1.0.19.zip",
+  "size": 1065679,
+  "sha256": "fc22f2b84a6f697710566892dda7dc867e564a564a60fd29b21f061b97858cfc",
   "notes": [
-    "إصلاح كراش insertBefore في شاشة الكاشير",
-    "تحديث التطبيق من جوّه التطبيق",
-    "رسايل تلجرام زي شتا",
-    "إيصال واتساب صورة"
+    "تسجيل الكمية بدقة 3 أرقام في سجل المراجعة",
+    "سطر تسوية عند إلغاء فاتورة كارت/محفظة",
+    "صورة الإيصال في المتصفح"
   ],
   "released": "2026-12-29"
 }
