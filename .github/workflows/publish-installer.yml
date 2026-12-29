@@ -1,0 +1,36 @@
+name: publish-installer
+
+on:
+  push:
+    paths:
+      - 'installer-parts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find version folder
+        id: v
+        run: |
+          V=$(ls -1 installer-parts | sort -V | tail -1)
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "version folder: $V"
+
+      - name: Join parts
+        run: |
+          cd "installer-parts/${{ steps.v.outputs.version }}"
+          cat $(ls *.part* | sort -V) > "ZorSys-Market-${{ steps.v.outputs.version }}-win64.zip"
+          ls -l
+          sha256sum "ZorSys-Market-${{ steps.v.outputs.version }}-win64.zip"
+
+      - name: Upload asset to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "v${{ steps.v.outputs.version }}" "installer-parts/${{ steps.v.outputs.version }}/ZorSys-Market-${{ steps.v.outputs.version }}-win64.zip" --clobber
