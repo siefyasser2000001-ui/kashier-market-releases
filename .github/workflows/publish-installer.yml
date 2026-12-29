@@ -3,7 +3,7 @@ name: publish-installer
 on:
   push:
     paths:
-      - 'installer-parts/**'
+      - 'installer-parts/**/READY'
   workflow_dispatch:
 
 permissions:
@@ -15,22 +15,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Find version folder
-        id: v
+      - name: Read marker
+        id: m
         run: |
-          V=$(ls -1 installer-parts | sort -V | tail -1)
+          DIR=$(dirname "$(ls installer-parts/*/READY | sort -V | tail -1)")
+          V=$(basename "$DIR")
+          SIZE=$(sed -n 's/^size=//p' "$DIR/READY" | tr -d '[:space:]')
+          SHA=$(sed -n 's/^sha256=//p' "$DIR/READY" | tr -d '[:space:]')
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
           echo "version=$V" >> "$GITHUB_OUTPUT"
-          echo "version folder: $V"
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "marker: $DIR size=$SIZE sha=$SHA"
 
-      - name: Join parts
+      - name: Join parts and verify
         run: |
-          cd "installer-parts/${{ steps.v.outputs.version }}"
-          cat $(ls *.part* | sort -V) > "ZorSys-Market-${{ steps.v.outputs.version }}-win64.zip"
-          ls -l
-          sha256sum "ZorSys-Market-${{ steps.v.outputs.version }}-win64.zip"
+          cd "${{ steps.m.outputs.dir }}"
+          cat $(ls *.part* | sort -V) > "/tmp/ZorSys-Market-${{ steps.m.outputs.version }}-win64.zip"
+          ACTUAL_SIZE=$(stat -c%s "/tmp/ZorSys-Market-${{ steps.m.outputs.version }}-win64.zip")
+          ACTUAL_SHA=$(sha256sum "/tmp/ZorSys-Market-${{ steps.m.outputs.version }}-win64.zip" | cut -d' ' -f1)
+          echo "expected size=${{ steps.m.outputs.size }} sha=${{ steps.m.outputs.sha }}"
+          echo "actual   size=$ACTUAL_SIZE sha=$ACTUAL_SHA"
+          test "$ACTUAL_SIZE" = "${{ steps.m.outputs.size }}"
+          test "$ACTUAL_SHA" = "${{ steps.m.outputs.sha }}"
 
       - name: Upload asset to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload "v${{ steps.v.outputs.version }}" "installer-parts/${{ steps.v.outputs.version }}/ZorSys-Market-${{ steps.v.outputs.version }}-win64.zip" --clobber
+          gh release upload "v${{ steps.m.outputs.version }}" "/tmp/ZorSys-Market-${{ steps.m.outputs.version }}-win64.zip" --clobber
