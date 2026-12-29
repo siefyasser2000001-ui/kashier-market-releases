@@ -1,9 +1,15 @@
 {
-  "version": "1.0.17",
+  "version": "1.0.18",
   "app": "zorsys-market",
   "channel": "stable",
-  "url": "https://github.com/siefyasser2000001-ui/kashier-market-releases/releases/download/v1.0.17/zorsys-market-app-1.0.17.zip",
-  "size": 1055385,
-  "sha256": "8e487ce296df2e11b8d6c68c6de9e68533767dab5a57812ae28fae960edeba62",
+  "url": "https://github.com/siefyasser2000001-ui/kashier-market-releases/releases/download/v1.0.18/zorsys-market-app-1.0.18.zip",
+  "size": 1064670,
+  "sha256": "8733165b3ccffb93bff19b49db2fdd758155016098eccfa1d14d5c25d2324612",
+  "notes": [
+    "إصلاح كراش insertBefore في شاشة الكاشير",
+    "تحديث التطبيق من جوّه التطبيق",
+    "رسايل تلجرام زي شتا",
+    "إيصال واتساب صورة"
+  ],
   "released": "2026-12-29"
 }
