@@ -1,16 +1,13 @@
 {
-  "version": "1.0.21",
+  "version": "1.0.22",
   "app": "zorsys-market",
   "channel": "stable",
-  "url": "https://raw.githubusercontent.com/siefyasser2000001-ui/kashier-market-releases/main/updates/zorsys-market-app-1.0.21.zip",
-  "size": 1069951,
-  "sha256": "cdd8f8340116124a1592276c977b80c2f1e5ab64aee93640e6c60ed75ddb9474",
+  "url": "https://raw.githubusercontent.com/siefyasser2000001-ui/kashier-market-releases/main/updates/zorsys-market-app-1.0.22.zip",
+  "size": 1070120,
+  "sha256": "9492d8a56e8131c406774b79bec8fbe69c3653d8cbf08c0d9e4d265c7858c5fe",
   "notes": [
-    "منع بيع صنف خلص",
-    "البحث بالأكثر مبيعًا",
-    "ربح الفاتورة للمدير",
-    "سبب فرق الدرج",
-    "فلتر الأصناف الراكدة"
+    "شيلنا تكرار «تعليق الفاتورة» من قائمة المزيد",
+    "«تفريغ السلة» في قائمة المزيد بقى بيسأل قبل المسح، وبعد المسح فيه «تراجع»"
   ],
   "released": "2026-12-29"
 }
