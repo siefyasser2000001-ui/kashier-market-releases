@@ -1,14 +1,14 @@
 {
-  "version": "1.0.19",
+  "version": "1.0.20",
   "app": "zorsys-market",
   "channel": "stable",
-  "url": "https://raw.githubusercontent.com/siefyasser2000001-ui/kashier-market-releases/main/updates/zorsys-market-app-1.0.19.zip",
-  "size": 1065679,
-  "sha256": "fc22f2b84a6f697710566892dda7dc867e564a564a60fd29b21f061b97858cfc",
+  "url": "https://raw.githubusercontent.com/siefyasser2000001-ui/kashier-market-releases/main/updates/zorsys-market-app-1.0.20.zip",
+  "size": 1067227,
+  "sha256": "f9c27bb6a1334a3a850397c40f0cb30cd1a4b3337deec534d55fa4b9427e1508",
   "notes": [
-    "تسجيل الكمية بدقة 3 أرقام في سجل المراجعة",
-    "سطر تسوية عند إلغاء فاتورة كارت/محفظة",
-    "صورة الإيصال في المتصفح"
+    "تنزيل التحديث من برنامج التطبيق نفسه",
+    "بديل raw في المتصفح",
+    "رسالة فشل عربية واضحة مع زرار صفحة التحميل"
   ],
   "released": "2026-12-29"
 }
