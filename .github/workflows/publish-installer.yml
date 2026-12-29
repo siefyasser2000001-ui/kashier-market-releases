@@ -3,7 +3,7 @@ name: publish-installer
 on:
   push:
     paths:
-      - 'installer-parts/**/READY'
+      - 'installer-parts/*.json'
   workflow_dispatch:
 
 permissions:
@@ -18,19 +18,27 @@ jobs:
       - name: Read marker
         id: m
         run: |
-          DIR=$(dirname "$(ls installer-parts/*/READY | sort -V | tail -1)")
-          V=$(basename "$DIR")
-          SIZE=$(sed -n 's/^size=//p' "$DIR/READY" | tr -d '[:space:]')
-          SHA=$(sed -n 's/^sha256=//p' "$DIR/READY" | tr -d '[:space:]')
-          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+          FILE=$(ls installer-parts/*.json | sort -V | tail -1)
+          V=$(jq -r '.version' "$FILE")
+          SIZE=$(jq -r '.size' "$FILE")
+          SHA=$(jq -r '.sha256' "$FILE")
           echo "version=$V" >> "$GITHUB_OUTPUT"
           echo "size=$SIZE" >> "$GITHUB_OUTPUT"
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
-          echo "marker: $DIR size=$SIZE sha=$SHA"
+          echo "marker $FILE version=$V size=$SIZE sha=$SHA"
+
+      - name: Download parts from the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p parts
+          cd parts
+          gh release download "v${{ steps.m.outputs.version }}" --pattern "ZorSys-Market-${{ steps.m.outputs.version }}-win64.zip.part*"
+          ls -l
 
       - name: Join parts and verify
         run: |
-          cd "${{ steps.m.outputs.dir }}"
+          cd parts
           cat $(ls *.part* | sort -V) > "/tmp/ZorSys-Market-${{ steps.m.outputs.version }}-win64.zip"
           ACTUAL_SIZE=$(stat -c%s "/tmp/ZorSys-Market-${{ steps.m.outputs.version }}-win64.zip")
           ACTUAL_SHA=$(sha256sum "/tmp/ZorSys-Market-${{ steps.m.outputs.version }}-win64.zip" | cut -d' ' -f1)
@@ -39,8 +47,16 @@ jobs:
           test "$ACTUAL_SIZE" = "${{ steps.m.outputs.size }}"
           test "$ACTUAL_SHA" = "${{ steps.m.outputs.sha }}"
 
-      - name: Upload asset to release
+      - name: Upload installer to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release upload "v${{ steps.m.outputs.version }}" "/tmp/ZorSys-Market-${{ steps.m.outputs.version }}-win64.zip" --clobber
+
+      - name: Remove the temporary parts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for f in $(ls parts/*.part* | xargs -n1 basename); do
+            gh release delete-asset "v${{ steps.m.outputs.version }}" "$f" --yes
+          done
