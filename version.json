@@ -1,10 +1,10 @@
 {
   "version": "1.0.42",
   "url": "https://raw.githubusercontent.com/siefyasser2000001-ui/kashier-market-releases/main/updates/zorsys-market-update-1.0.42.zip",
-  "sha256": "59f018b5fc83e68d27e00b7e1b787f2163ce2a5d29aa427e7eabd95bab0369bf",
-  "size": 1568056,
+  "sha256": "c682ad40cdaf01217a8e9a810bca5982c74d314f2b863aedf0bf54707ec1befe",
+  "size": 2641555,
   "notes": [
-    "التحديث التلقائي بقى بيطبّق نسخة البرنامج نفسها (app.asar) بدل ملفات واجهة مش مستخدمة",
+    "التحديث التلقائي بقى بيطبّق نسخة البرنامج نفسها بدل ملفات واجهة مش مستخدمة",
     "تثبيت رقم النسخة 1.0.42"
   ]
 }
