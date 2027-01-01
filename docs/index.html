@@ -82,7 +82,7 @@ h1{margin:6px 0 2px;font-size:26px;font-weight:800}
 
 <div class="card"><h2>تسطيب الكمبيوتر</h2><ol>
 <li>دوس «تحميل للكمبيوتر» واستنى لحد ما يخلص.</li>
-<li>فك ضغط الملف في مجلد، وبعدين شغّل <b>ZorSys Market.exe</b>.</li>
+<li>فك ضغط الملف في مجلد، وبعدين شغّل <b>ZorSys.exe</b>.</li>
 <li>لو ظهرت شاشة زرقا «Windows protected your PC»، دوس «More info» وبعدين «Run anyway».</li>
 </ol></div>
 
@@ -116,7 +116,7 @@ async function pickInstaller(){
       const list=await res.json();
       for(const rel of list){
         if(rel.draft||rel.prerelease) continue;
-        const a=(rel.assets||[]).find(x=>/^ZorSys-Market-.*-win64\.zip$/.test(x.name));
+        const a=(rel.assets||[]).find(x=>/^ZorSys(-Market)?-.*-(win64|win-x64)\.zip$/i.test(x.name));
         if(!a) continue;
         const v=String(rel.tag_name||'').replace(/^v/,'');
         if(!best||vnum(v)>vnum(best.version)) best={version:v,url:a.browser_download_url,size:a.size};
