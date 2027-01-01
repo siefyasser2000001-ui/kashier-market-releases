@@ -93,19 +93,42 @@ h1{margin:6px 0 2px;font-size:26px;font-weight:800}
 <div class="ft">ZorSys</div>
 </div>
 <script>
-const REPO='siefyasser2000001-ui/kashier-market-releases';
+const REPOS=['siefyasser2000001-ui/kashier-market-releases','siefyasser2001-bot/zorsys-market-releases'];
+const FEED='https://raw.githubusercontent.com/siefyasser2000001-ui/kashier-market-releases/main/version.json';
+let feedVersion='', installer=null;
 function setSize(bytes){ if(bytes) document.getElementById('size').textContent='ويندوز 10 و11 · '+Math.round(bytes/1048576)+' ميجا'; }
-fetch('https://raw.githubusercontent.com/siefyasser2000001-ui/kashier-market-releases/main/version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
-  if(j.version) document.getElementById('ver').textContent='آخر نسخة: '+j.version+(j.released?' · '+j.released:'');
-  if(j.notes&&j.notes.length){const l=document.getElementById('nl');j.notes.forEach(n=>{const li=document.createElement('li');li.textContent=n;l.appendChild(li)});document.getElementById('nw').hidden=false}
-  if(j.version){
-    const url='https://github.com/'+REPO+'/releases/download/v'+j.version+'/ZorSys-Market-'+j.version+'-win64.zip';
-    document.getElementById('dl').href=url;
-    fetch('https://api.github.com/repos/'+REPO+'/releases/tags/v'+j.version,{cache:'no-store'})
-      .then(r=>r.json()).then(rel=>{
-        const a=(rel.assets||[]).find(x=>/^ZorSys-Market-.*-win64\.zip$/.test(x.name));
-        if(a){document.getElementById('dl').href=a.browser_download_url;setSize(a.size)}
-      }).catch(()=>{});
+function vnum(v){ return String(v||'0').replace(/^v/,'').split('.').reduce((t,p)=>t*1000+(parseInt(p,10)||0),0); }
+function render(){
+  const ver=document.getElementById('ver'), dl=document.getElementById('dl');
+  if(installer){
+    ver.textContent='آخر نسخة: '+installer.version+(feedVersion&&feedVersion!==installer.version?' · التحديث التلقائي '+feedVersion:'');
+    dl.href=installer.url; setSize(installer.size);
+  } else if(feedVersion){
+    ver.textContent='آخر نسخة: '+feedVersion;
   }
+}
+async function pickInstaller(){
+  let best=null;
+  for(const repo of REPOS){
+    try{
+      const res=await fetch('https://api.github.com/repos/'+repo+'/releases?per_page=30',{cache:'no-store'});
+      if(!res.ok) continue;
+      const list=await res.json();
+      for(const rel of list){
+        if(rel.draft||rel.prerelease) continue;
+        const a=(rel.assets||[]).find(x=>/^ZorSys-Market-.*-win64\.zip$/.test(x.name));
+        if(!a) continue;
+        const v=String(rel.tag_name||'').replace(/^v/,'');
+        if(!best||vnum(v)>vnum(best.version)) best={version:v,url:a.browser_download_url,size:a.size};
+      }
+    }catch(e){}
+  }
+  return best;
+}
+fetch(FEED+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  if(j.version) feedVersion=String(j.version);
+  if(j.notes&&j.notes.length){const l=document.getElementById('nl');j.notes.forEach(n=>{const li=document.createElement('li');li.textContent=n;l.appendChild(li)});document.getElementById('nw').hidden=false}
+  render();
 }).catch(()=>{});
+pickInstaller().then(b=>{ if(b){installer=b; render();} }).catch(()=>{});
 </script></body></html>
